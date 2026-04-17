@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Finder - Premium</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="hero fade-in-up">
+        <div class="hero-content">
+            <h1 class="typing-container"><span id="typing-text"></span><span class="cursor">|</span></h1>
+            <p class="subtitle fade-in-delayed">Discover plots, ratings, and smart recommendations for your favorite films.</p>
+            
+            <div class="search-wrapper">
+                <div class="search-container">
+                    <input type="text" id="search-input" placeholder="Search for a movie..." autocomplete="off">
+                    <button id="search-btn" class="ripple">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="search-icon"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    </button>
+                    <!-- Auto Suggest Dropdown -->
+                    <div id="auto-suggest-container" class="auto-suggest hidden">
+                        <!-- Suggestions injected here -->
+                    </div>
+                </div>
+                <!-- Search History Chips -->
+                <div id="search-history" class="search-history">
+                    <!-- History chips injected here -->
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Skeleton Loading State -->
+        <div id="skeleton-state" class="hidden">
+            <div class="movie-card skeleton-card">
+                <div class="poster-container skeleton-poster shimmer"></div>
+                <div class="movie-info">
+                    <div class="skeleton-title shimmer"></div>
+                    <div class="skeleton-meta shimmer"></div>
+                    <div class="skeleton-genres shimmer"></div>
+                    <div class="skeleton-plot shimmer"></div>
+                    <div class="skeleton-plot short shimmer"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Error State -->
+        <div id="error-state" class="state-container hidden glass-panel error-card">
+            <div class="error-icon bounce">🎬</div>
+            <h2 id="error-message">Movie not found</h2>
+            <p>We couldn't find a movie matching that name in our database.</p>
+            <button id="try-again-btn" class="primary-btn ripple">Try Another Search</button>
+        </div>
+
+        <!-- Movie Details -->
+        <section id="movie-result" class="hidden fade-in-up">
+            <div class="movie-card glass-panel">
+                <div class="poster-container">
+                    <img id="movie-poster" src="" alt="Movie Poster">
+                </div>
+                <div class="movie-info">
+                    <h2 id="movie-title">Movie Title</h2>
+                    <div class="movie-meta">
+                        <span id="movie-year" class="tag year-tag">2023</span>
+                        <span id="movie-rating" class="tag rating-tag">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="none" class="star-icon"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                            <span id="rating-value">8.5</span>
+                        </span>
+                    </div>
+                    <div id="movie-genre" class="genres">
+                        <!-- Genres injected here -->
+                    </div>
+                    <div class="plot-container">
+                        <h3>Plot Summary</h3>
+                        <p id="movie-plot">This is the plot of the movie.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recommendations Section -->
+        <section id="recommendations-section" class="hidden fade-in-up delayed">
+            <h3 class="section-title">You Might Also Like</h3>
+            <div class="horizontal-scroll-wrapper">
+                <div id="recommendations-grid" class="grid-container">
+                    <!-- Recommendation cards injected here -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
